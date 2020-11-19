@@ -30,7 +30,7 @@
      `*/`
 `Decryptor resetMercInetAddressManual(@NonNull String inetAddress);`
 
-Объект Decryptor парсит ответ от прибора учета и содержит и содержит два основных метода:
+Объект Decryptor парсит ответ от прибора учета и содержит три основных метода:
    
 `/**`
      `* значения Enum:`
@@ -47,3 +47,7 @@
      `*/`
 `int getSerial();`
 
+``/**``
+     ``* @return byte[] полный ответ от ПУ``
+     ``*/``
+``byte[] getFullAnswer();``Example
