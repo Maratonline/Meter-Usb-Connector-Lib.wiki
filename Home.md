@@ -53,25 +53,27 @@
 	byte[] getFullAnswer();
 
 Example:
-        @Override
-        protected Object doInBackground(Object[] objects) {
-            IMercCon200 iMercCon200 = new CommandLogic(activity);
-            decryptor = iMercCon200.resetMercInetAddress(serial, appartment);
-            switch (decryptor.getAnswerStatus()){
-                case CORRECT:{
-                    metersAnswer = String.valueOf(decryptor.getSerial());
-                    fullAnswer = bytesToHex(decryptor.getFullAnswer());
-                    Toast.makeText(this, "АДРЕС СЧЕТЧИКА ПЕРЕПРОГРАММИРОВАН ЕГО №" + metersAnswer, Toast.LENGTH_LONG).show();
-                    break;
-                }
-                case UNCORRECT:{
-                    fullAnswer = bytesToHex(decryptor.getFullAnswer());
-                    condition = 2;
-                    Toast.makeText(this, "АДРЕС СЧЕТЧИКА НЕ ПЕРЕПРОГРАММИРОВАН", Toast.LENGTH_LONG).show();
-                }
-                case NOT_CONNECTION:{
-                    Toast.makeText(this, "НЕ УДАЛОСЬ УСТАНОВИТЬ СОЕДИНЕНИЕ", Toast.LENGTH_LONG).show();
-                }
-            }
-            return null;
-        }
+
+		@Override
+		protected Object doInBackground(Object[] objects) {
+			IMercCon200 iMercCon200 = new CommandLogic(activity);
+			decryptor = iMercCon200.resetMercInetAddress(serial, appartment);
+			switch (decryptor.getAnswerStatus()){
+				case CORRECT:{
+					metersAnswer = String.valueOf(decryptor.getSerial());
+					fullAnswer = bytesToHex(decryptor.getFullAnswer());
+					Toast.makeText(this, "АДРЕС СЧЕТЧИКА ПЕРЕПРОГРАММИРОВАН ЕГО №" + metersAnswer, Toast.LENGTH_LONG).show();
+					break;
+				}
+				case UNCORRECT:{
+					fullAnswer = bytesToHex(decryptor.getFullAnswer());
+					condition = 2;
+					Toast.makeText(this, "АДРЕС СЧЕТЧИКА НЕ ПЕРЕПРОГРАММИРОВАН", Toast.LENGTH_LONG).show();
+				}
+				case NOT_CONNECTION:{
+					Toast.makeText(this, "НЕ УДАЛОСЬ УСТАНОВИТЬ СОЕДИНЕНИЕ", Toast.LENGTH_LONG).show();
+				}
+			}
+			return null;
+		}
+		
